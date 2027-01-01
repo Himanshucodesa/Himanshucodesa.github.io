@@ -1,45 +1,24 @@
 import { languages, usePreferences } from '../context/Preferences.jsx'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { site } from '../content/site.js'
 import Logo from './Logo.jsx'
 import { useScrollLock } from '../hooks/useScrollLock.js'
 import SunIcon from '@icons/SunIcon.jsx'
 import MoonIcon from '@icons/MoonIcon.jsx'
+import InstagramIcon from '@icons/InstagramIcon.jsx'
+import WhatsAppIcon from '@icons/WhatsAppIcon.jsx'
 
 const languageFlags = { en: '🇬🇧', nl: '🇳🇱', de: '🇩🇪', fr: '🇫🇷' }
 
 export default function Header() {
   const { t, theme, setTheme, language, setLanguage } = usePreferences()
   const [open, setOpen] = useState(false)
-  const [hidden, setHidden] = useState(false)
 
   useScrollLock(open)
 
-  useEffect(() => {
-    let frame = 0
-    let lastY = window.scrollY
-    const update = () => {
-      frame = 0
-      const y = Math.max(0, window.scrollY)
-      // Tuck the header away while reading down; bring it back on any scroll up.
-      const delta = y - lastY
-      if (Math.abs(delta) > 6) {
-        setHidden(delta > 0 && y > 160)
-        lastY = y
-      }
-    }
-    const schedule = () => { if (!frame) frame = requestAnimationFrame(update) }
-    update()
-    window.addEventListener('scroll', schedule, { passive: true })
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', schedule)
-    }
-  }, [])
-
   return (
-    <header className={`header ${hidden && !open ? 'header--hidden' : ''}`} onFocusCapture={() => setHidden(false)}>
+    <header className="header">
       <Link to="/" className="brand" aria-label={`${site.brand} ${t('home')}`} onClick={() => setOpen(false)}>
         <Logo />
       </Link>
@@ -63,7 +42,23 @@ export default function Header() {
             {t(item.label)}
           </NavLink>
         ))}
+        <div className="header-socials">
+          <a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noreferrer" aria-label="Instagram" title="Instagram">
+            <InstagramIcon />
+          </a>
+          <a href={`https://wa.me/${site.phone}`} target="_blank" rel="noreferrer" aria-label="WhatsApp" title="WhatsApp">
+            <WhatsAppIcon />
+          </a>
+        </div>
         <div className="preferences">
+          <label className="preference">
+            <span>{t('Language')}</span>
+            <select className="language-select" value={language} title={languages[language]} onChange={(e) => setLanguage(e.target.value)}>
+              {Object.entries(languages).map(([code, label]) => (
+                <option key={code} value={code} lang={code} aria-label={label} title={label}>{languageFlags[code]}</option>
+              ))}
+            </select>
+          </label>
           <div className="preference">
             <span>{t('Theme')}</span>
             <div className="theme-switch" role="group" aria-label={t('Theme')}>
@@ -75,14 +70,6 @@ export default function Header() {
               </button>
             </div>
           </div>
-          <label className="preference">
-            <span>{t('Language')}</span>
-            <select className="language-select" value={language} title={languages[language]} onChange={(e) => setLanguage(e.target.value)}>
-              {Object.entries(languages).map(([code, label]) => (
-                <option key={code} value={code} lang={code} aria-label={label} title={label}>{languageFlags[code]}</option>
-              ))}
-            </select>
-          </label>
         </div>
       </nav>
     </header>

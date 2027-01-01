@@ -14,16 +14,25 @@ export const site = {
   description: `${brand} — Portrait and event photography: adult portraits, baby portraits, and dance events.`,
   tagline: 'Portraits with feeling. Events with life.',
   // Add confirmed contact details here; empty values stay out of the UI.
-  email: null,
+  email: 'info@frametheportraits.com',
+  // Digits only, with country code, for tel: and wa.me links.
+  phone: '31641793560',
+  phoneDisplay: '+31 6 4179 3560',
+  instagram: 'frametheportraits',
+  kvk: '42218076', // Chamber of Commerce (KvK) registration number
+  locations: ['Netherlands', 'Germany', 'Belgium'],
 
   nav: [
-    { label: 'Home', to: '/' },
-    { label: 'Portfolio', to: '/gallery' },
+    { label: 'Portfolio', to: '/portfolio' },
+    { label: 'Services', to: '/services' },
     { label: 'My story', to: '/about' },
     { label: 'Contact', to: '/contact' },
   ],
 
-  socials: [],
+  socials: [
+    { label: 'Instagram', href: 'https://www.instagram.com/frametheportraits/' },
+    { label: 'WhatsApp', href: 'https://wa.me/31641793560' },
+  ],
 
   home: {
     heading: 'People. Presence. A moment kept.',
@@ -38,8 +47,46 @@ export const site = {
   },
 
   contact: {
-    heading: 'Your next story, in focus.',
+    heading: 'Get in touch',
     introduction: 'Planning a portrait session, photographs of your baby, or a dance event? Tell me what you have in mind and the moments you want to remember.',
+  },
+
+  // Packages and prices from the Frame the Portraits price list.
+  services: {
+    heading: 'Capturing emotions. Preserving memories.',
+    subjects: ['Individual', 'Couples', 'Maternity', 'Baby', 'Family'],
+    packages: [
+      {
+        name: 'Essential', price: '€99',
+        features: ['30-minute session', '5 edited photos', '1 outfit', '1 location'],
+        bestFor: 'Individual & profile portraits.',
+      },
+      {
+        name: 'Signature', price: '€199', highlight: true,
+        features: ['60-minute session', '15 edited photos', 'Up to 2 outfits', '1 location', 'Posing & styling guidance'],
+        bestFor: 'Couples, maternity & baby.',
+      },
+      {
+        name: 'Premium', price: '€299',
+        features: ['120-minute session', '25 edited photos', 'Up to 3 outfits', 'Up to 2 nearby locations', 'Creative posing & styling guidance'],
+        bestFor: 'Families & special milestones.',
+      },
+    ],
+    included: 'All packages include professionally edited, high-resolution photographs and a private online gallery.',
+    addOnsHeading: 'Enhance your experience',
+    addOns: [
+      { name: 'Extra edited photo', price: '€10' },
+      { name: 'Extra 30 minutes', price: '€50' },
+      { name: '30-second cinematic reel', price: '€50*' },
+      { name: 'Premium photo album', price: 'On request' },
+    ],
+    addOnsNote: '*The cinematic reel requires additional session time.',
+    closingHeading: "Let's capture your story.",
+    closingNotes: [
+      'Based in Hilversum | Available across the Netherlands',
+      'Outdoor & at-home sessions available.',
+      'Travel and studio rental charges may apply.',
+    ],
   },
 
   about: {
@@ -51,6 +98,6 @@ export const site = {
       'Today, I bring that same attention to people. I photograph adult portraits, babies, and dance events, from a quiet expression to the energy of a performance. The thread through it all is the same: notice what matters, and be ready when it happens.',
     ],
     // Path inside /public, or a full URL
-    portrait: 'photos/portrait-with-camera.jpg',
+    portrait: 'photos/portrait-with-camera-edit.jpg',
   },
 }
